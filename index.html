@@ -5,7 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#022c22">
-<title>HARAMAIN SHARIFAIN</title>
+
+<title>HARAMAIN SHARIFAIN | پخش زنده حرمین شریفین</title>
+<meta name="description" content="پخش زنده حرمین شریفین؛ مسجدالحرام در مکه و مسجدالنبی در مدینه.">
+<meta property="og:title" content="HARAMAIN SHARIFAIN">
+<meta property="og:description" content="پخش زنده حرمین شریفین؛ مکه و مدینه">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/">
+<meta name="twitter:card" content="summary_large_image">
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -64,7 +73,7 @@ color:#a7f3d0;
 font-size:17px;
 }
 
-iframe{
+video{
 display:block;
 width:100%;
 height:calc(100vh - 230px);
@@ -82,12 +91,6 @@ width:100%;
 max-width:300px;
 }
 
-.open{
-display:inline-block;
-margin:10px;
-color:#d1fae5;
-}
-
 .note{font-size:12px;color:#a7f3d0}
 
 footer{
@@ -95,11 +98,16 @@ margin-top:25px;
 padding:18px 10px;
 border-top:1px solid #34d399;
 color:#d1fae5;
-font-size:11px;
-line-height:2.2;
+font-size:12px;
+line-height:2.3;
 }
 
-/* حالت تمام صفحه */
+.signature{
+font-weight:bold;
+color:#fcd34d;
+font-size:14px;
+}
+
 #player:fullscreen{
 width:100vw;
 height:100vh;
@@ -114,7 +122,7 @@ flex-direction:column;
 background:#000;
 }
 
-#player:fullscreen iframe{
+#player:fullscreen video{
 width:100%;
 height:auto;
 flex:1;
@@ -122,18 +130,10 @@ min-height:0;
 border-radius:0;
 }
 
-#player:fullscreen #channelTitle{
-flex-shrink:0;
-}
-
-#player:fullscreen .note{
-flex-shrink:0;
-}
-
 @media(max-width:500px){
 header{padding:15px 8px}
 h1{font-size:21px}
-iframe{height:65vh}
+video{height:65vh}
 }
 </style>
 </head>
@@ -149,11 +149,11 @@ iframe{height:65vh}
 <main>
 
 <div class="buttons">
-<button onclick="play('مکه مکرمه')">
+<button onclick="play('مکه مکرمه','https://win.holol.com/live/quran/playlist.m3u8')">
 🕋 پخش زنده مکه
 </button>
 
-<button onclick="play('مدینه منوره')">
+<button onclick="play('مدینه منوره','https://win.holol.com/live/sunnah/playlist.m3u8')">
 🕌 پخش زنده مدینه
 </button>
 </div>
@@ -164,21 +164,11 @@ iframe{height:65vh}
 برای تماشای پخش زنده یکی از حرمین را انتخاب کنید
 </p>
 
-<iframe
-id="screen"
-allowfullscreen
-allow="autoplay; encrypted-media; picture-in-picture">
-</iframe>
+<video id="screen" controls playsinline autoplay></video>
 
 <button class="fullscreen-btn" onclick="fullScreen()">
 ⛶ نمایش تمام صفحه
 </button>
-
-<a class="open"
-href="https://qaari.org/live"
-target="_blank">
-مشاهده مستقیم پخش زنده
-</a>
 
 <p class="note">
 پخش زنده وابسته به دسترس‌پذیری منبع پخش است.
@@ -188,25 +178,60 @@ target="_blank">
 </main>
 
 <footer>
-✍️ Research & Written by KEYVAN HADIPOOR™<br>
-🤖 Created with AI Assistance<br>
-🎨 DESIGNED & DEVELOPED WITH CHATGPT<br>
-© 2026 All Rights Reserved
+<div class="signature">✍️ Created by KEYVAN HADIPOOR™</div>
+<div>کیوان هادی‌پور</div>
+<div>🤖 Created with AI Assistance</div>
+<div>© 2026 All Rights Reserved</div>
 </footer>
 
 <script>
+let hls = null;
 
-function play(name){
-document.getElementById('channelTitle').innerText=
+function play(name,url){
+
+const video = document.getElementById('screen');
+
+document.getElementById('channelTitle').innerText =
 'پخش زنده '+name;
 
-document.getElementById('screen').src=
-'https://qaari.org/live';
+if(hls){
+hls.destroy();
+hls = null;
+}
+
+video.pause();
+video.removeAttribute('src');
+video.load();
+
+if(video.canPlayType('application/vnd.apple.mpegurl')){
+video.src = url;
+video.play().catch(()=>{});
+}
+else if(window.Hls && Hls.isSupported()){
+hls = new Hls();
+hls.loadSource(url);
+hls.attachMedia(video);
+
+hls.on(Hls.Events.MANIFEST_PARSED,function(){
+video.play().catch(()=>{});
+});
+
+hls.on(Hls.Events.ERROR,function(event,data){
+if(data.fatal){
+document.getElementById('channelTitle').innerText =
+'خطا در دریافت پخش زنده؛ لطفاً دوباره تلاش کنید.';
+}
+});
+}
+else{
+document.getElementById('channelTitle').innerText =
+'مرورگر شما از پخش این جریان پشتیبانی نمی‌کند.';
+}
 }
 
 function fullScreen(){
 
-let player=document.getElementById('player');
+let player = document.getElementById('player');
 
 if(player.requestFullscreen){
 player.requestFullscreen().catch(()=>{
@@ -221,7 +246,6 @@ alert('مرورگر شما از حالت تمام صفحه پشتیبانی نم
 }
 
 }
-
 </script>
 
 </body>
