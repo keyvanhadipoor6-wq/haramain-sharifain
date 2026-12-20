@@ -1,252 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#022c22">
-
 <title>HARAMAIN SHARIFAIN | پخش زنده حرمین شریفین</title>
 <meta name="description" content="پخش زنده حرمین شریفین؛ مسجدالحرام در مکه و مسجدالنبی در مدینه.">
+<link rel="icon" type="image/png" sizes="512x512" href="./haramain-app-icon-512.png">
+<link rel="apple-touch-icon" href="./haramain-app-icon-512.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:title" content="HARAMAIN SHARIFAIN">
-<meta property="og:description" content="پخش زنده حرمین شریفین؛ مکه و مدینه">
+<meta property="og:description" content="پخش زنده حرمین شریفین؛ مکه مکرمه و مدینه منوره">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/">
+<meta property="og:image" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/haramain-share-preview-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
+<meta name="twitter:title" content="HARAMAIN SHARIFAIN">
+<meta name="twitter:description" content="پخش زنده حرمین شریفین؛ مکه و مدینه">
+<meta name="twitter:image" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/haramain-share-preview-1200x630.jpg">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
 <style>
 *{box-sizing:border-box}
-
 body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:linear-gradient(145deg,#022c22,#065f46,#064e3b);
-color:white;
-text-align:center;
-min-height:100vh;
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#022c22,#065f46,#064e3b);
+ color:white;
+ text-align:center;
+ min-height:100vh;
 }
-
 header{padding:22px 10px 12px}
-
 h1{font-size:25px;color:#d1fae5;margin:8px}
-
 .subtitle{color:#a7f3d0;font-size:14px}
-
-main{
-width:100%;
-max-width:900px;
-margin:auto;
-padding:12px;
-}
-
-.buttons{
-display:flex;
-gap:12px;
-justify-content:center;
-}
-
+main{width:100%;max-width:900px;margin:auto;padding:12px}
+.buttons{display:flex;gap:12px;justify-content:center}
 button{
-border:1px solid #a7f3d0;
-background:#d1fae5;
-color:#064e3b;
-border-radius:14px;
-padding:15px 12px;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
-flex:1;
+ border:1px solid #a7f3d0;background:#d1fae5;color:#064e3b;
+ border-radius:14px;padding:15px 12px;font-size:17px;font-weight:bold;
+ cursor:pointer;flex:1;
 }
-
 #player{
-margin-top:18px;
-background:#022c22;
-border:1px solid #34d399;
-border-radius:15px;
-overflow:hidden;
-padding:10px;
+ margin-top:18px;background:#022c22;border:1px solid #34d399;
+ border-radius:15px;overflow:hidden;padding:10px;
 }
-
-#channelTitle{
-color:#a7f3d0;
-font-size:17px;
-}
-
+#channelTitle{color:#a7f3d0;font-size:17px}
 video{
-display:block;
-width:100%;
-height:calc(100vh - 230px);
-min-height:300px;
-border:0;
-border-radius:10px;
-background:#000;
+ display:block;width:100%;height:calc(100vh - 230px);min-height:300px;
+ border:0;border-radius:10px;background:#000;
 }
-
 .fullscreen-btn{
-margin:12px auto;
-background:#d1fae5;
-color:#064e3b;
-width:100%;
-max-width:300px;
+ margin:12px auto;background:#d1fae5;color:#064e3b;
+ width:100%;max-width:300px;
 }
-
 .note{font-size:12px;color:#a7f3d0}
-
 footer{
-margin-top:25px;
-padding:18px 10px;
-border-top:1px solid #34d399;
-color:#d1fae5;
-font-size:12px;
-line-height:2.3;
+ margin-top:25px;padding:18px 10px;border-top:1px solid #34d399;
+ color:#d1fae5;font-size:12px;line-height:2.3;
 }
-
-.signature{
-font-weight:bold;
-color:#fcd34d;
-font-size:14px;
-}
-
+.signature{font-weight:bold;color:#fcd34d;font-size:14px}
 #player:fullscreen{
-width:100vw;
-height:100vh;
-height:100dvh;
-max-width:none;
-margin:0;
-padding:10px;
-border:0;
-border-radius:0;
-display:flex;
-flex-direction:column;
-background:#000;
+ width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;
+ padding:10px;border:0;border-radius:0;display:flex;flex-direction:column;
+ background:#000;
 }
-
-#player:fullscreen video{
-width:100%;
-height:auto;
-flex:1;
-min-height:0;
-border-radius:0;
-}
-
+#player:fullscreen video{width:100%;height:auto;flex:1;min-height:0;border-radius:0}
 @media(max-width:500px){
-header{padding:15px 8px}
-h1{font-size:21px}
-video{height:65vh}
+ header{padding:15px 8px}
+ h1{font-size:21px}
+ video{height:65vh}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-<div style="font-size:42px">🕋 🕌</div>
-<h1>HARAMAIN SHARIFAIN</h1>
-<div class="subtitle">پخش زنده حرمین شریفین</div>
+ <div style="font-size:42px">🕋 🕌</div>
+ <h1>HARAMAIN SHARIFAIN</h1>
+ <div class="subtitle">پخش زنده حرمین شریفین</div>
 </header>
-
 <main>
-
-<div class="buttons">
-<button onclick="play('مکه مکرمه','https://win.holol.com/live/quran/playlist.m3u8')">
-🕋 پخش زنده مکه
-</button>
-
-<button onclick="play('مدینه منوره','https://win.holol.com/live/sunnah/playlist.m3u8')">
-🕌 پخش زنده مدینه
-</button>
-</div>
-
-<section id="player">
-
-<p id="channelTitle">
-برای تماشای پخش زنده یکی از حرمین را انتخاب کنید
-</p>
-
-<video id="screen" controls playsinline autoplay></video>
-
-<button class="fullscreen-btn" onclick="fullScreen()">
-⛶ نمایش تمام صفحه
-</button>
-
-<p class="note">
-پخش زنده وابسته به دسترس‌پذیری منبع پخش است.
-</p>
-
-</section>
+ <div class="buttons">
+  <button onclick="play('مکه مکرمه','https://win.holol.com/live/quran/playlist.m3u8')">🕋 پخش زنده مکه</button>
+  <button onclick="play('مدینه منوره','https://win.holol.com/live/sunnah/playlist.m3u8')">🕌 پخش زنده مدینه</button>
+ </div>
+ <section id="player">
+  <p id="channelTitle">برای تماشای پخش زنده یکی از حرمین را انتخاب کنید</p>
+  <video id="screen" controls playsinline autoplay></video>
+  <button class="fullscreen-btn" onclick="fullScreen()">⛶ نمایش تمام صفحه</button>
+  <p class="note">پخش زنده وابسته به دسترس‌پذیری منبع پخش است.</p>
+ </section>
 </main>
-
 <footer>
-<div class="signature">✍️ Created by KEYVAN HADIPOOR™</div>
-<div>کیوان هادی‌پور</div>
-<div>🤖 Created with AI Assistance</div>
-<div>© 2026 All Rights Reserved</div>
+ <div class="signature">✍️ Created by KEYVAN HADIPOOR™</div>
+ <div>کیوان هادی‌پور</div>
+ <div>🤖 Created with AI Assistance</div>
+ <div>© 2026 All Rights Reserved</div>
 </footer>
-
 <script>
 let hls = null;
-
 function play(name,url){
-
-const video = document.getElementById('screen');
-
-document.getElementById('channelTitle').innerText =
-'پخش زنده '+name;
-
-if(hls){
-hls.destroy();
-hls = null;
+ const video=document.getElementById('screen');
+ document.getElementById('channelTitle').innerText='پخش زنده '+name;
+ if(hls){hls.destroy();hls=null;}
+ video.pause();video.removeAttribute('src');video.load();
+ if(video.canPlayType('application/vnd.apple.mpegurl')){
+  video.src=url;video.play().catch(()=>{});
+ }else if(window.Hls && Hls.isSupported()){
+  hls=new Hls();hls.loadSource(url);hls.attachMedia(video);
+  hls.on(Hls.Events.MANIFEST_PARSED,function(){video.play().catch(()=>{});});
+  hls.on(Hls.Events.ERROR,function(event,data){
+   if(data.fatal){document.getElementById('channelTitle').innerText='خطا در دریافت پخش زنده؛ لطفاً دوباره تلاش کنید.';}
+  });
+ }else{
+  document.getElementById('channelTitle').innerText='مرورگر شما از پخش این جریان پشتیبانی نمی‌کند.';
+ }
 }
-
-video.pause();
-video.removeAttribute('src');
-video.load();
-
-if(video.canPlayType('application/vnd.apple.mpegurl')){
-video.src = url;
-video.play().catch(()=>{});
-}
-else if(window.Hls && Hls.isSupported()){
-hls = new Hls();
-hls.loadSource(url);
-hls.attachMedia(video);
-
-hls.on(Hls.Events.MANIFEST_PARSED,function(){
-video.play().catch(()=>{});
-});
-
-hls.on(Hls.Events.ERROR,function(event,data){
-if(data.fatal){
-document.getElementById('channelTitle').innerText =
-'خطا در دریافت پخش زنده؛ لطفاً دوباره تلاش کنید.';
-}
-});
-}
-else{
-document.getElementById('channelTitle').innerText =
-'مرورگر شما از پخش این جریان پشتیبانی نمی‌کند.';
-}
-}
-
 function fullScreen(){
-
-let player = document.getElementById('player');
-
-if(player.requestFullscreen){
-player.requestFullscreen().catch(()=>{
-alert('برای تمام صفحه شدن از مرورگر استفاده کنید.');
-});
-}
-else if(player.webkitRequestFullscreen){
-player.webkitRequestFullscreen();
-}
-else{
-alert('مرورگر شما از حالت تمام صفحه پشتیبانی نمی‌کند.');
-}
-
+ let player=document.getElementById('player');
+ if(player.requestFullscreen){
+  player.requestFullscreen().catch(()=>{alert('برای تمام صفحه شدن از مرورگر استفاده کنید.');});
+ }else if(player.webkitRequestFullscreen){
+  player.webkitRequestFullscreen();
+ }else{
+  alert('مرورگر شما از حالت تمام صفحه پشتیبانی نمی‌کند.');
+ }
 }
 </script>
-
 </body>
 </html>
