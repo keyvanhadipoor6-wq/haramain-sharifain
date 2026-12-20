@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,7 +8,7 @@
 
 <title>HARAMAIN SHARIFAIN | پخش زنده حرمین شریفین</title>
 
-<meta name="description" content="پخش زنده حرمین شریفین؛ مسجدالحرام در مکه و مسجدالنبی در مدینه.">
+<meta name="description" content="زیارت مجازی و پخش زنده حرمین شریفین؛ مسجدالحرام در مکه مکرمه و مسجدالنبی در مدینه منوره.">
 
 <link rel="icon" type="image/png" href="./haramain-app-icon-512-1.png">
 <link rel="apple-touch-icon" href="./haramain-app-icon-512-1.png">
@@ -17,16 +18,17 @@
 <meta property="og:description" content="زیارت مجازی و پخش زنده حرمین شریفین؛ مکه مکرمه و مدینه منوره">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/">
-
 <meta property="og:image" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/file_00000000a11c81f4ad17e8ebf9885a80.png">
 <meta property="og:image:alt" content="HARAMAIN SHARIFAIN - Created by KEYVAN HADIPOOR">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HARAMAIN SHARIFAIN">
 <meta name="twitter:description" content="پخش زنده حرمین شریفین؛ مکه و مدینه">
 <meta name="twitter:image" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/file_00000000a11c81f4ad17e8ebf9885a80.png">
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -41,6 +43,8 @@ body{
 }
 
 header{padding:22px 10px 12px}
+
+.logo{font-size:42px}
 
 h1{
  font-size:25px;
@@ -75,6 +79,8 @@ button{
  flex:1;
 }
 
+button:active{transform:scale(.98)}
+
 #player{
  margin-top:18px;
  background:#022c22;
@@ -87,6 +93,7 @@ button{
 #channelTitle{
  color:#a7f3d0;
  font-size:17px;
+ line-height:1.8;
 }
 
 video{
@@ -110,6 +117,7 @@ video{
 .note{
  font-size:12px;
  color:#a7f3d0;
+ line-height:1.8;
 }
 
 footer{
@@ -152,6 +160,8 @@ footer{
 @media(max-width:500px){
  header{padding:15px 8px}
  h1{font-size:21px}
+ .buttons{gap:8px}
+ button{font-size:15px;padding:14px 6px}
  video{height:65vh}
 }
 </style>
@@ -160,7 +170,7 @@ footer{
 <body>
 
 <header>
- <div style="font-size:42px">🕋 🕌</div>
+ <div class="logo">🕋 🕌</div>
  <h1>HARAMAIN SHARIFAIN</h1>
  <div class="subtitle">پخش زنده حرمین شریفین</div>
 </header>
@@ -182,10 +192,10 @@ footer{
  <section id="player">
 
   <p id="channelTitle">
-   برای تماشای پخش زنده یکی از حرمین را انتخاب کنید
+   برای تماشای پخش زنده، یکی از حرمین شریفین را انتخاب کنید.
   </p>
 
-  <video id="screen" controls playsinline autoplay></video>
+  <video id="screen" controls playsinline preload="none"></video>
 
   <button class="fullscreen-btn" onclick="fullScreen()">
    ⛶ نمایش تمام صفحه
@@ -219,8 +229,9 @@ let hls = null;
 function play(name,url){
 
  const video=document.getElementById('screen');
+ const title=document.getElementById('channelTitle');
 
- document.getElementById('channelTitle').innerText='پخش زنده '+name;
+ title.innerText='در حال اتصال به پخش زنده '+name+' ...';
 
  if(hls){
   hls.destroy();
@@ -234,31 +245,37 @@ function play(name,url){
  if(video.canPlayType('application/vnd.apple.mpegurl')){
 
   video.src=url;
-  video.play().catch(()=>{});
+
+  video.play().catch(()=>{
+   title.innerText='برای شروع پخش، دکمه پخش ویدئو را لمس کنید.';
+  });
 
  }else if(window.Hls && Hls.isSupported()){
 
   hls=new Hls();
+
   hls.loadSource(url);
   hls.attachMedia(video);
 
   hls.on(Hls.Events.MANIFEST_PARSED,function(){
-   video.play().catch(()=>{});
+   video.play().catch(()=>{
+    title.innerText='برای شروع پخش، دکمه پخش ویدئو را لمس کنید.';
+   });
   });
 
   hls.on(Hls.Events.ERROR,function(event,data){
 
    if(data.fatal){
-    document.getElementById('channelTitle').innerText=
-    'خطا در دریافت پخش زنده؛ لطفاً دوباره تلاش کنید.';
+    title.innerText='خطا در دریافت پخش زنده؛ لطفاً دوباره تلاش کنید.';
+    hls.destroy();
+    hls=null;
    }
 
   });
 
  }else{
 
-  document.getElementById('channelTitle').innerText=
-  'مرورگر شما از پخش این جریان پشتیبانی نمی‌کند.';
+  title.innerText='مرورگر شما از پخش این جریان پشتیبانی نمی‌کند.';
 
  }
 
@@ -266,7 +283,7 @@ function play(name,url){
 
 function fullScreen(){
 
- let player=document.getElementById('player');
+ const player=document.getElementById('player');
 
  if(player.requestFullscreen){
 
