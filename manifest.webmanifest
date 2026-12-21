@@ -12,7 +12,7 @@
   "theme_color": "#022c22",
   "icons": [
     {
-      "src": "./haramain-app-icon-512.png",
+     "src": "./haramain-app-icon-512-1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
