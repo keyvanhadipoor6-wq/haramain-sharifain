@@ -1,66 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#022c22">
+
 <title>HARAMAIN SHARIFAIN | پخش زنده حرمین شریفین</title>
+
 <meta name="description" content="زیارت مجازی و پخش زنده حرمین شریفین؛ مسجدالحرام در مکه مکرمه و مسجدالنبی در مدینه منوره.">
+
 <link rel="icon" type="image/png" href="./haramain-app-icon-512-1.png">
 <link rel="apple-touch-icon" href="./haramain-app-icon-512-1.png">
 <link rel="manifest" href="./manifest.webmanifest">
+
+<meta property="og:title" content="HARAMAIN SHARIFAIN">
+<meta property="og:description" content="زیارت مجازی و پخش زنده حرمین شریفین؛ مکه مکرمه و مدینه منوره">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/">
+<meta property="og:image" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/file_00000000a11c81f4ad17e8ebf9885a80.png">
+<meta property="og:image:alt" content="HARAMAIN SHARIFAIN - Created by KEYVAN HADIPOOR">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HARAMAIN SHARIFAIN">
+<meta name="twitter:description" content="پخش زنده حرمین شریفین؛ مکه و مدینه">
+<meta name="twitter:image" content="https://keyvanhadipoor6-wq.github.io/haramain-sharifain/file_00000000a11c81f4ad17e8ebf9885a80.png">
+
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
+
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#022c22,#065f46,#064e3b);color:#fff;text-align:center}
-header{padding:20px 10px 10px}.logo{font-size:40px}h1{font-size:24px;color:#d1fae5;margin:8px}.subtitle{color:#a7f3d0;font-size:14px}
-main{width:100%;max-width:900px;margin:auto;padding:12px}.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-button{border:1px solid #a7f3d0;background:#d1fae5;color:#064e3b;border-radius:14px;padding:14px 12px;font-size:16px;font-weight:bold;cursor:pointer;flex:1;min-width:135px}button:active{transform:scale(.98)}button:disabled{opacity:.6}
-#player{margin-top:16px;background:#022c22;border:1px solid #34d399;border-radius:15px;overflow:hidden;padding:10px}#channelTitle{color:#a7f3d0;font-size:16px;line-height:1.8;min-height:28px}
-video{display:block;width:100%;height:calc(100vh - 260px);min-height:260px;max-height:70vh;border:0;border-radius:10px;background:#000;object-fit:contain}
-.secondary{margin:10px auto 0;max-width:300px;width:100%}.retry{background:#fcd34d;color:#422006;border-color:#fde68a}.note{font-size:12px;color:#a7f3d0;line-height:1.8}footer{margin-top:22px;padding:16px 10px;border-top:1px solid #34d399;color:#d1fae5;font-size:12px;line-height:2.2}.signature{font-weight:bold;color:#fcd34d;font-size:14px}
-@media(max-width:500px){header{padding:14px 8px}h1{font-size:21px}.buttons{gap:8px}button{font-size:14px;padding:13px 6px}video{height:60vh;min-height:220px}}
-#player:fullscreen{width:100vw;height:100vh;max-width:none;margin:0;padding:8px;border:0;border-radius:0;display:flex;flex-direction:column;background:#000}#player:fullscreen video{width:100%;height:auto;max-height:none;flex:1;min-height:0;border-radius:0}
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#022c22,#065f46,#064e3b);
+ color:white;
+ text-align:center;
+ min-height:100vh;
+}
+
+header{padding:22px 10px 12px}
+
+.logo{font-size:42px}
+
+h1{
+ font-size:25px;
+ color:#d1fae5;
+ margin:8px;
+}
+
+.subtitle{color:#a7f3d0;font-size:14px}
+
+main{
+ width:100%;
+ max-width:900px;
+ margin:auto;
+ padding:12px;
+}
+
+.buttons{
+ display:flex;
+ gap:12px;
+ justify-content:center;
+}
+
+button{
+ border:1px solid #a7f3d0;
+ background:#d1fae5;
+ color:#064e3b;
+ border-radius:14px;
+ padding:15px 12px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ flex:1;
+}
+
+button:active{transform:scale(.98)}
+
+#player{
+ margin-top:18px;
+ background:#022c22;
+ border:1px solid #34d399;
+ border-radius:15px;
+ overflow:hidden;
+ padding:10px;
+}
+
+#channelTitle{
+ color:#a7f3d0;
+ font-size:17px;
+ line-height:1.8;
+}
+
+video{
+ display:block;
+ width:100%;
+ height:calc(100vh - 230px);
+ min-height:300px;
+ border:0;
+ border-radius:10px;
+ background:#000;
+}
+
+.fullscreen-btn{
+ margin:12px auto;
+ background:#d1fae5;
+ color:#064e3b;
+ width:100%;
+ max-width:300px;
+}
+
+.note{
+ font-size:12px;
+ color:#a7f3d0;
+ line-height:1.8;
+}
+
+footer{
+ margin-top:25px;
+ padding:18px 10px;
+ border-top:1px solid #34d399;
+ color:#d1fae5;
+ font-size:12px;
+ line-height:2.3;
+}
+
+.signature{
+ font-weight:bold;
+ color:#fcd34d;
+ font-size:14px;
+}
+
+#player:fullscreen{
+ width:100vw;
+ height:100vh;
+ height:100dvh;
+ max-width:none;
+ margin:0;
+ padding:10px;
+ border:0;
+ border-radius:0;
+ display:flex;
+ flex-direction:column;
+ background:#000;
+}
+
+#player:fullscreen video{
+ width:100%;
+ height:auto;
+ flex:1;
+ min-height:0;
+ border-radius:0;
+}
+
+@media(max-width:500px){
+ header{padding:15px 8px}
+ h1{font-size:21px}
+ .buttons{gap:8px}
+ button{font-size:15px;padding:14px 6px}
+ video{height:65vh}
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">🕋 🕌</div><h1>HARAMAIN SHARIFAIN</h1><div class="subtitle">پخش زنده حرمین شریفین</div></header>
+
+<header>
+ <div class="logo">🕋 🕌</div>
+ <h1>HARAMAIN SHARIFAIN</h1>
+ <div class="subtitle">پخش زنده حرمین شریفین</div>
+</header>
+
 <main>
-<div class="buttons">
-<button onclick="playChannel('مکه مکرمه','https://win.holol.com/live/quran/playlist.m3u8')">🕋 پخش زنده مکه</button>
-<button onclick="playChannel('مدینه منوره','https://win.holol.com/live/sunnah/playlist.m3u8')">🕌 پخش زنده مدینه</button>
-</div>
-<section id="player">
-<p id="channelTitle">برای تماشای پخش زنده، یکی از حرمین شریفین را انتخاب کنید.</p>
-<video id="screen" controls playsinline webkit-playsinline preload="none"></video>
-<button class="secondary" onclick="fullScreen()">⛶ نمایش تمام صفحه</button>
-<button class="secondary retry" onclick="retryPlayback()">↻ تلاش دوباره برای اتصال</button>
-<p class="note">در صورت اختلال اینترنت، پخش‌کننده به‌طور خودکار برای اتصال مجدد تلاش می‌کند. پایداری نهایی به سرور و کیفیت اینترنت وابسته است.</p>
-</section>
+
+ <div class="buttons">
+
+  <button onclick="play('مکه مکرمه','https://win.holol.com/live/quran/playlist.m3u8')">
+   🕋 پخش زنده مکه
+  </button>
+
+  <button onclick="play('مدینه منوره','https://win.holol.com/live/sunnah/playlist.m3u8')">
+   🕌 پخش زنده مدینه
+  </button>
+
+ </div>
+
+ <section id="player">
+
+  <p id="channelTitle">
+   برای تماشای پخش زنده، یکی از حرمین شریفین را انتخاب کنید.
+  </p>
+
+  <video id="screen" controls playsinline preload="none"></video>
+
+  <button class="fullscreen-btn" onclick="fullScreen()">
+   ⛶ نمایش تمام صفحه
+  </button>
+
+  <p class="note">
+   پخش زنده وابسته به دسترس‌پذیری منبع پخش است.
+  </p>
+
+ </section>
+
 </main>
-<footer><div class="signature">✍️ Created by KEYVAN HADIPOOR™</div><div>کیوان هادی‌پور</div><div>🤖 Created with AI Assistance</div><div>© 2026 All Rights Reserved</div></footer>
+
+<footer>
+
+ <div class="signature">
+  ✍️ Created by KEYVAN HADIPOOR™
+ </div>
+
+ <div>کیوان هادی‌پور</div>
+
+ <div>🤖 Created with AI Assistance</div>
+
+ <div>© 2026 All Rights Reserved</div>
+
+</footer>
+
 <script>
-let hls=null,currentName='',currentUrl='',retryTimer=null,retryCount=0,manualStop=false;
-const video=document.getElementById('screen'),title=document.getElementById('channelTitle');
-function status(t){title.textContent=t}
-function cleanup(){if(retryTimer){clearTimeout(retryTimer);retryTimer=null}if(hls){try{hls.destroy()}catch(e){}hls=null}}
-function scheduleRetry(){if(manualStop||!currentUrl||retryTimer)return;retryCount++;const delay=Math.min(15000,1500*Math.pow(1.7,Math.min(retryCount-1,5)));status('ارتباط با شبکه '+currentName+' برقرار نشد؛ تلاش مجدد تا '+Math.ceil(delay/1000)+' ثانیه دیگر…');retryTimer=setTimeout(()=>{retryTimer=null;startCurrent()},delay)}
-function playChannel(name,url){currentName=name;currentUrl=url;retryCount=0;manualStop=false;startCurrent()}
-function startCurrent(){if(!currentUrl)return;cleanup();video.pause();video.removeAttribute('src');video.load();status('در حال اتصال به پخش زنده '+currentName+' …');
-if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=currentUrl;const p=video.play();if(p&&p.catch)p.catch(()=>status('شبکه آماده است؛ برای شروع، دکمه پخش ویدئو را بزنید.'));return}
-if(window.Hls&&Hls.isSupported()){
- hls=new Hls({enableWorker:true,lowLatencyMode:false, backBufferLength:30, maxBufferLength:30, maxMaxBufferLength:60, manifestLoadingTimeOut:20000, manifestLoadingMaxRetry:5, manifestLoadingRetryDelay:1000, levelLoadingTimeOut:20000, levelLoadingMaxRetry:6, levelLoadingRetryDelay:1000, fragLoadingTimeOut:30000, fragLoadingMaxRetry:6, fragLoadingRetryDelay:1000, startPosition:-1});
- hls.loadSource(currentUrl);hls.attachMedia(video);
- hls.on(Hls.Events.MANIFEST_PARSED,()=>{retryCount=0;status('شبکه '+currentName+' متصل شد.');const p=video.play();if(p&&p.catch)p.catch(()=>status('برای آغاز پخش، دکمه پخش ویدئو را لمس کنید.'))});
- hls.on(Hls.Events.ERROR,(event,data)=>{if(!data.fatal)return;status('اختلال در پخش '+currentName+'؛ در حال بازیابی اتصال…');if(data.type===Hls.ErrorTypes.NETWORK_ERROR){try{hls.startLoad()}catch(e){}scheduleRetry()}else if(data.type===Hls.ErrorTypes.MEDIA_ERROR){try{hls.recoverMediaError()}catch(e){scheduleRetry()}}else{scheduleRetry()}});
-}else{status('این مرورگر از پخش مستقیم HLS پشتیبانی نمی‌کند.')}
+let hls = null;
+
+function play(name,url){
+
+ const video=document.getElementById('screen');
+ const title=document.getElementById('channelTitle');
+
+ title.innerText='در حال اتصال به پخش زنده '+name+' ...';
+
+ if(hls){
+  hls.destroy();
+  hls=null;
+ }
+
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+
+ if(video.canPlayType('application/vnd.apple.mpegurl')){
+
+  video.src=url;
+
+  video.play().catch(()=>{
+   title.innerText='برای شروع پخش، دکمه پخش ویدئو را لمس کنید.';
+  });
+
+ }else if(window.Hls && Hls.isSupported()){
+
+  hls=new Hls();
+
+  hls.loadSource(url);
+  hls.attachMedia(video);
+
+  hls.on(Hls.Events.MANIFEST_PARSED,function(){
+   video.play().catch(()=>{
+    title.innerText='برای شروع پخش، دکمه پخش ویدئو را لمس کنید.';
+   });
+  });
+
+  hls.on(Hls.Events.ERROR,function(event,data){
+
+   if(data.fatal){
+    title.innerText='خطا در دریافت پخش زنده؛ لطفاً دوباره تلاش کنید.';
+    hls.destroy();
+    hls=null;
+   }
+
+  });
+
+ }else{
+
+  title.innerText='مرورگر شما از پخش این جریان پشتیبانی نمی‌کند.';
+
+ }
+
 }
-function retryPlayback(){if(!currentUrl){status('ابتدا شبکه مکه یا مدینه را انتخاب کنید.');return}retryCount=0;manualStop=false;startCurrent()}
-video.addEventListener('playing',()=>{retryCount=0;status('پخش زنده '+currentName+' برقرار است.')});
-video.addEventListener('waiting',()=>{if(currentUrl)status('دریافت تصویر '+currentName+'… لطفاً کمی صبر کنید.')});
-video.addEventListener('error',()=>{if(currentUrl)scheduleRetry()});
-function fullScreen(){const player=document.getElementById('player');if(player.requestFullscreen){player.requestFullscreen().catch(()=>status('تمام‌صفحه در این WebView پشتیبانی نمی‌شود؛ تنظیمات خود برنامه لازم است.'))}else if(player.webkitRequestFullscreen){player.webkitRequestFullscreen()}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}else{status('تمام‌صفحه واقعی باید از تنظیمات برنامه اندروید فعال شود.')}}
-window.addEventListener('online',()=>{if(currentUrl){retryCount=0;startCurrent()}});
-window.addEventListener('offline',()=>{if(currentUrl)status('اینترنت قطع شده است؛ پس از اتصال، پخش دوباره آغاز می‌شود.')});
+
+function fullScreen(){
+
+ const player=document.getElementById('player');
+
+ if(player.requestFullscreen){
+
+  player.requestFullscreen().catch(()=>{
+   alert('برای تمام صفحه شدن از مرورگر استفاده کنید.');
+  });
+
+ }else if(player.webkitRequestFullscreen){
+
+  player.webkitRequestFullscreen();
+
+ }else{
+
+  alert('مرورگر شما از حالت تمام صفحه پشتیبانی نمی‌کند.');
+
+ }
+
+}
 </script>
+
 </body>
 </html>
